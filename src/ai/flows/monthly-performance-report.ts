@@ -46,21 +46,28 @@ const prompt = ai.definePrompt({
   name: 'monthlyReportPrompt',
   input: {schema: MonthlyReportInputSchema},
   output: {schema: MonthlyReportOutputSchema},
-  prompt: `Zala Manish, here is your monthly performance report:\n\nExercise: You exercised {{{exerciseDays}}} days this month.\nStudy: You studied for {{{studyHours}}} hours this month.\nNutrition: You had a nutrition rating below 3 for {{{lowNutritionDays}}} days this month.\nExtra Study Hours: You studied {{{extraStudyHours}}} hours beyond the goal of 60 hours.\n\n{% if exerciseDays < 26 %}
+  prompt: `Zala Manish, here is your monthly performance report:
+
+Exercise: You exercised {{{exerciseDays}}} days this month.
+Study: You studied for {{{studyHours}}} hours this month.
+Nutrition: You had a nutrition rating below 3 for {{{lowNutritionDays}}} days this month.
+Extra Study Hours: You studied {{{extraStudyHours}}} hours beyond the goal of 60 hours.
+
+{{#if (lt exerciseDays 26)}}
   Improvement needed: Aim to exercise at least 26 days a month.
-{% endif %}
+{{/if}}
 
-{% if lowNutritionDays > 5 %}
+{{#if (gt lowNutritionDays 5)}}
   Improvement needed: Try to maintain a nutrition rating of 3 or higher for at least 25 days a month.
-{% endif %}
+{{/if}}
 
-{% if studyHours < 60 %}
+{{#if (lt studyHours 60)}}
   Improvement needed: Aim to study for at least 60 hours a month.
-{% endif %}
+{{/if}}
 
-{% if extraStudyHours > 0 %}
+{{#if (gt extraStudyHours 0)}}
   Great job! You studied an extra {{{extraStudyHours}}} hours this month. Keep up the excellent work!
-{% endif %}
+{{/if}}
 `,
 });
 
