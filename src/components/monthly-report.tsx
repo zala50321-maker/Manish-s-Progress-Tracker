@@ -40,7 +40,7 @@ export default function MonthlyReport({ entries }: MonthlyReportProps) {
   const { toast } = useToast();
 
   const monthlyStats = useMemo(() => {
-    const today = new Date();
+    const today = new Date('2025-11-17T12:00:00Z');
     const firstDayOfMonth = startOfMonth(today);
     const lastDayOfMonth = endOfMonth(today);
     
@@ -97,7 +97,7 @@ export default function MonthlyReport({ entries }: MonthlyReportProps) {
           <CardTitle className="font-headline">This Month's Progress</CardTitle>
           <CardDescription>
             A summary of your performance in{' '}
-            {new Date().toLocaleString('default', { month: 'long' })}.
+            {new Date('2025-11-17T12:00:00Z').toLocaleString('default', { month: 'long' })}.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

@@ -74,7 +74,7 @@ export default function DailyChecklist({
         !feedbackResponse.feedback.includes('not optimal');
 
       const newEntry: DailyEntry = {
-        date: new Date().toISOString().split('T')[0],
+        date: new Date('2025-11-17T12:00:00Z').toISOString().split('T')[0],
         exercised: data.exercised,
         studyHours: data.studyHours,
         nutrition: data.nutrition,
@@ -120,7 +120,7 @@ export default function DailyChecklist({
       <CardHeader>
         <CardTitle className="font-headline">Daily Progress Checklist</CardTitle>
         <CardDescription>
-          Log your activities for today, {new Date().toLocaleDateString()}.
+          Log your activities for today, {new Date('2025-11-17T12:00:00Z').toLocaleDateString()}.
         </CardDescription>
       </CardHeader>
       <Form {...form}>

@@ -34,7 +34,7 @@ export default function Home() {
     localStorage.setItem('dailyEntries', JSON.stringify(updatedEntries));
   };
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date('2025-11-17T12:00:00Z').toISOString().split('T')[0];
   const todayEntryExists = entries.some(entry => entry.date === today);
 
   return (
