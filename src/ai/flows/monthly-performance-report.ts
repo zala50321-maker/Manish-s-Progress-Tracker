@@ -1,0 +1,77 @@
+'use server';
+
+/**
+ * @fileOverview Generates a personalized monthly performance report for the user.
+ *
+ * - generateMonthlyReport - A function that generates the monthly report.
+ * - MonthlyReportInput - The input type for the generateMonthlyReport function.
+ * - MonthlyReportOutput - The return type for the generateMonthlyReport function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const MonthlyReportInputSchema = z.object({
+  exerciseDays: z
+    .number()
+    .describe('The number of days the user exercised during the month.'),
+  studyHours: z
+    .number()
+    .describe('The total number of hours the user studied during the month.'),
+  lowNutritionDays: z
+    .number()
+    .describe(
+      'The number of days the user had a nutrition rating below 3 out of 5.'
+    ),
+  extraStudyHours: z
+    .number()
+    .describe(
+      'The number of extra study hours the user studied beyond the goal of 60 hours.'
+    ),
+});
+export type MonthlyReportInput = z.infer<typeof MonthlyReportInputSchema>;
+
+const MonthlyReportOutputSchema = z.object({
+  report: z.string().describe('The generated monthly performance report.'),
+});
+export type MonthlyReportOutput = z.infer<typeof MonthlyReportOutputSchema>;
+
+export async function generateMonthlyReport(
+  input: MonthlyReportInput
+): Promise<MonthlyReportOutput> {
+  return monthlyReportFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'monthlyReportPrompt',
+  input: {schema: MonthlyReportInputSchema},
+  output: {schema: MonthlyReportOutputSchema},
+  prompt: `Zala Manish, here is your monthly performance report:\n\nExercise: You exercised {{{exerciseDays}}} days this month.\nStudy: You studied for {{{studyHours}}} hours this month.\nNutrition: You had a nutrition rating below 3 for {{{lowNutritionDays}}} days this month.\nExtra Study Hours: You studied {{{extraStudyHours}}} hours beyond the goal of 60 hours.\n\n{% if exerciseDays < 26 %}
+  Improvement needed: Aim to exercise at least 26 days a month.
+{% endif %}
+
+{% if lowNutritionDays > 5 %}
+  Improvement needed: Try to maintain a nutrition rating of 3 or higher for at least 25 days a month.
+{% endif %}
+
+{% if studyHours < 60 %}
+  Improvement needed: Aim to study for at least 60 hours a month.
+{% endif %}
+
+{% if extraStudyHours > 0 %}
+  Great job! You studied an extra {{{extraStudyHours}}} hours this month. Keep up the excellent work!
+{% endif %}
+`,
+});
+
+const monthlyReportFlow = ai.defineFlow(
+  {
+    name: 'monthlyReportFlow',
+    inputSchema: MonthlyReportInputSchema,
+    outputSchema: MonthlyReportOutputSchema,
+  },
+  async input => {
+    const {output} = await prompt(input);
+    return output!;
+  }
+);
