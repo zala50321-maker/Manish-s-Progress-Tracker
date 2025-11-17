@@ -44,32 +44,25 @@ export async function generateMonthlyReport(
 
 const prompt = ai.definePrompt({
   name: 'monthlyReportPrompt',
-  input: {schema: MonthlyReportInputSchema},
+  input: {
+    schema: MonthlyReportInputSchema.extend({
+      extraStudyMessage: z.string(),
+      exerciseImprovement: z.string(),
+      studyImprovement: z.string(),
+      nutritionImprovement: z.string(),
+    }),
+  },
   output: {schema: MonthlyReportOutputSchema},
   prompt: `Zala Manish, here is your monthly performance report:
 
 Exercise: You exercised {{{exerciseDays}}} days this month.
 Study: You studied for {{{studyHours}}} hours this month.
 Nutrition: You had a nutrition rating below 3 for {{{lowNutritionDays}}} days this month.
-{{#if (gt extraStudyHours 0)}}
-Extra Study Hours: You studied {{{extraStudyHours}}} hours beyond the goal of 60 hours.
-{{/if}}
+{{{extraStudyMessage}}}
 
-{{#if (lt exerciseDays 26)}}
-Improvement needed: Aim to exercise at least 26 days a month.
-{{/if}}
-
-{{#if (gt lowNutritionDays 5)}}
-Improvement needed: Try to maintain a nutrition rating of 3 or higher for at least 25 days a month.
-{{/if}}
-
-{{#if (lt studyHours 60)}}
-Improvement needed: Aim to study for at least 60 hours a month.
-{{/if}}
-
-{{#if (gt extraStudyHours 0)}}
-Great job! You studied an extra {{{extraStudyHours}}} hours this month. Keep up the excellent work!
-{{/if}}
+{{{exerciseImprovement}}}
+{{{studyImprovement}}}
+{{{nutritionImprovement}}}
 `,
 });
 
@@ -80,7 +73,33 @@ const monthlyReportFlow = ai.defineFlow(
     outputSchema: MonthlyReportOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    let extraStudyMessage = '';
+    if (input.extraStudyHours > 0) {
+      extraStudyMessage = `Great job! You studied an extra ${input.extraStudyHours} hours this month. Keep up the excellent work!`;
+    }
+
+    let exerciseImprovement = '';
+    if (input.exerciseDays < 26) {
+      exerciseImprovement = 'Improvement needed: Aim to exercise at least 26 days a month.';
+    }
+
+    let studyImprovement = '';
+    if (input.studyHours < 60) {
+      studyImprovement = 'Improvement needed: Aim to study for at least 60 hours a month.';
+    }
+
+    let nutritionImprovement = '';
+    if (input.lowNutritionDays > 5) {
+      nutritionImprovement = 'Improvement needed: Try to maintain a nutrition rating of 3 or higher for at least 25 days a month.';
+    }
+
+    const {output} = await prompt({
+      ...input,
+      extraStudyMessage,
+      exerciseImprovement,
+      studyImprovement,
+      nutritionImprovement,
+    });
     return output!;
   }
 );
