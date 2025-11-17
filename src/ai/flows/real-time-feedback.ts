@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
 
 Exercise: {{#if exerciseCompleted}}Great job completing your exercise goal! Keep up the good work!{{else}}It seems you missed your exercise goal today. Try to prioritize it tomorrow.{{/if}}
 
-Study Hours: You aimed for {{studyGoal}} hours of study today. {{#if (eq studyHours studyGoal)}}You met your study goal of {{studyGoal}} hours today! Fantastic!{{else}}{{#if (gt studyHours studyGoal)}}Excellent! You exceeded your study goal by {{subtract studyHours studyGoal}} hours! You're doing amazing!{{else}}You studied for {{studyHours}} hours today, which is less than your goal of {{studyGoal}} hours. Try to dedicate more time to studying tomorrow.{{/if}}{{/if}}
+Study Hours: You aimed for {{studyGoal}} hours of study today. {{#if (eq studyHours studyGoal)}}You met your study goal of {{studyGoal}} hours today! Fantastic!{{else if (gt studyHours studyGoal)}}Excellent! You exceeded your study goal by {{subtract studyHours studyGoal}} hours! You're doing amazing!{{else}}You studied for {{studyHours}} hours today, which is less than your goal of {{studyGoal}} hours. Try to dedicate more time to studying tomorrow.{{/if}}
 
 Nutrition: Your nutrition rating was {{nutritionRating}}. {{#if (lt nutritionRating 3)}}It seems your nutrition intake was not optimal today. Try to focus on eating more nutritious foods tomorrow.{{else}}Great job maintaining a good nutrition intake! Keep it up!{{/if}}
 

@@ -51,22 +51,24 @@ const prompt = ai.definePrompt({
 Exercise: You exercised {{{exerciseDays}}} days this month.
 Study: You studied for {{{studyHours}}} hours this month.
 Nutrition: You had a nutrition rating below 3 for {{{lowNutritionDays}}} days this month.
+{{#if (gt extraStudyHours 0)}}
 Extra Study Hours: You studied {{{extraStudyHours}}} hours beyond the goal of 60 hours.
+{{/if}}
 
 {{#if (lt exerciseDays 26)}}
-  Improvement needed: Aim to exercise at least 26 days a month.
+Improvement needed: Aim to exercise at least 26 days a month.
 {{/if}}
 
 {{#if (gt lowNutritionDays 5)}}
-  Improvement needed: Try to maintain a nutrition rating of 3 or higher for at least 25 days a month.
+Improvement needed: Try to maintain a nutrition rating of 3 or higher for at least 25 days a month.
 {{/if}}
 
 {{#if (lt studyHours 60)}}
-  Improvement needed: Aim to study for at least 60 hours a month.
+Improvement needed: Aim to study for at least 60 hours a month.
 {{/if}}
 
 {{#if (gt extraStudyHours 0)}}
-  Great job! You studied an extra {{{extraStudyHours}}} hours this month. Keep up the excellent work!
+Great job! You studied an extra {{{extraStudyHours}}} hours this month. Keep up the excellent work!
 {{/if}}
 `,
 });
