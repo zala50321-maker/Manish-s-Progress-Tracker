@@ -38,7 +38,15 @@ const prompt = ai.definePrompt({
   name: 'realTimeFeedbackPrompt',
   input: {schema: RealTimeFeedbackInputSchema},
   output: {schema: RealTimeFeedbackOutputSchema},
-  prompt: `Zala Manish, based on your daily performance, here is your feedback:\n\nExercise: {{#if exerciseCompleted}}Great job completing your exercise goal! Keep up the good work!{{else}}It seems you missed your exercise goal today. Try to prioritize it tomorrow.{{/if}}\n\nStudy Hours: You aimed for {{studyGoal}} hours of study today. {{#if (gt studyHours studyGoal)}}Excellent! You exceeded your study goal by {{subtract studyHours studyGoal}} hours! You're doing amazing!{{else}}{{#if (lt studyHours studyGoal)}}You studied for {{studyHours}} hours today, which is less than your goal of {{studyGoal}} hours. Try to dedicate more time to studying tomorrow.{{else}}You met your study goal of {{studyGoal}} hours today! Fantastic!{{/if}}{{/if}}\n\nNutrition: Your nutrition rating was {{nutritionRating}}. {{#if (lt nutritionRating 3)}}It seems your nutrition intake was not optimal today. Try to focus on eating more nutritious foods tomorrow.{{else}}Great job maintaining a good nutrition intake! Keep it up!{{/if}}\n\nOverall: {{#if (and exerciseCompleted (gte studyHours studyGoal) (gte nutritionRating 3))}}Today was a successful day! Keep striving for excellence!{{else}}Remember, every day is a new opportunity to improve. Stay focused and committed to your goals!{{/if}}`,
+  prompt: `Zala Manish, based on your daily performance, here is your feedback:
+
+Exercise: {{#if exerciseCompleted}}Great job completing your exercise goal! Keep up the good work!{{else}}It seems you missed your exercise goal today. Try to prioritize it tomorrow.{{/if}}
+
+Study Hours: You aimed for {{studyGoal}} hours of study today. {{#if (eq studyHours studyGoal)}}You met your study goal of {{studyGoal}} hours today! Fantastic!{{else}}{{#if (gt studyHours studyGoal)}}Excellent! You exceeded your study goal by {{subtract studyHours studyGoal}} hours! You're doing amazing!{{else}}You studied for {{studyHours}} hours today, which is less than your goal of {{studyGoal}} hours. Try to dedicate more time to studying tomorrow.{{/if}}{{/if}}
+
+Nutrition: Your nutrition rating was {{nutritionRating}}. {{#if (lt nutritionRating 3)}}It seems your nutrition intake was not optimal today. Try to focus on eating more nutritious foods tomorrow.{{else}}Great job maintaining a good nutrition intake! Keep it up!{{/if}}
+
+Overall: {{#if (and exerciseCompleted (gte studyHours studyGoal) (gte nutritionRating 3))}}Today was a successful day! Keep striving for excellence!{{else}}Remember, every day is a new opportunity to improve. Stay focused and committed to your goals!{{/if}}`,
 });
 
 const realTimeFeedbackFlow = ai.defineFlow(
